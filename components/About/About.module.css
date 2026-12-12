@@ -1,0 +1,131 @@
+.hero {
+    padding-top: 140px;
+    padding-bottom: 3rem;
+}
+
+.inner {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 3rem;
+    min-height: min(70vh, 620px);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--mantine-color-orange-6);
+    margin-bottom: 0.75rem;
+}
+
+.name {
+    margin: 0;
+    font-size: clamp(2.75rem, 8vw, 5rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background-image: linear-gradient(105deg, #f83600 0%, #f9d423 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tagline {
+    margin-top: 1.25rem;
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: light-dark(var(--mantine-color-dark-8), var(--mantine-color-gray-1));
+}
+
+.bio {
+    margin-top: 1rem;
+    max-width: 34rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-4));
+}
+
+.actions {
+    margin-top: 2rem;
+}
+
+.portraitReveal {
+    justify-self: center;
+}
+
+.portrait {
+    position: relative;
+    width: clamp(190px, 24vw, 290px);
+    aspect-ratio: 1;
+}
+
+.portraitRing {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: conic-gradient(from 120deg, #f83600, #f9d423, #f83600);
+    filter: blur(2px);
+    opacity: 0.9;
+    box-shadow: 0 0 60px rgb(248, 54, 0, 0.35);
+    animation: spin 14s linear infinite;
+}
+
+.portraitImg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid light-dark(#faf8f5, #141414);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portraitRing {
+        animation: none;
+    }
+}
+
+@media (max-width: 62em) {
+    .inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+        min-height: unset;
+    }
+
+    .content {
+        align-items: center;
+        order: 2;
+    }
+
+    .portraitReveal {
+        order: 1;
+    }
+
+    .bio {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 36em) {
+    .hero {
+        padding-top: 110px;
+    }
+}

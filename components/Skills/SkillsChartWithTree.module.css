@@ -1,0 +1,53 @@
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.heading {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.subheading {
+    margin-top: 0.5rem;
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.05rem;
+}
+
+.chartCard {
+    margin-top: 2rem;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.chartSection {
+    width: 100%;
+}
+
+.focusBadge {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.categoryCard {
+    height: 100%;
+    background: light-dark(rgb(255, 255, 255, 0.6), rgb(255, 255, 255, 0.02));
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.categoryCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgb(248, 54, 0, 0.14);
+    border-color: var(--mantine-color-orange-4);
+}
+
+.skillChip {
+    font-weight: 500;
+    text-transform: none;
+}
