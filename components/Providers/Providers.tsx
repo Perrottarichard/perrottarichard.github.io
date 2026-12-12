@@ -9,7 +9,7 @@ type ProvidersProps = {
 
 export function Providers({ children }: ProvidersProps) {
   return (
-    <MantineProvider defaultColorScheme="dark" theme={theme}>
+    <MantineProvider forceColorScheme="dark" theme={theme}>
       {children}
     </MantineProvider>
   );

@@ -1,0 +1,200 @@
+.page {
+    --document: #171a18;
+    --filebar: #1e221f;
+    --rule: #343b35;
+    --ink: #edf0e8;
+    --copy: #c2c9c0;
+    --muted: #a7b2a7;
+    --link: #bed6bf;
+    --note: #29241b;
+    --gold: #e0bc83;
+
+    padding: clamp(0.75rem, 4vw, 3.3rem) clamp(0.65rem, 3vw, 2.25rem);
+    color: var(--copy);
+    font-family: var(--mantine-font-family-monospace);
+    font-size: 0.875rem;
+    line-height: 1.65;
+}
+
+.document {
+    max-width: 70rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--document);
+    color: var(--copy);
+}
+
+.document :is(h1, h2, h3, p) {
+    margin: 0;
+}
+
+.document a {
+    color: var(--link);
+    font-size: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+}
+
+.document a:hover {
+    color: var(--ink);
+}
+
+.document a:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.filebar,
+.fileTools,
+.fileStatus,
+.profileLinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+
+.filebar {
+    justify-content: space-between;
+    gap: 0.4rem 2rem;
+    padding: 0.7rem clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--rule);
+    background: var(--filebar);
+    font-size: 0.75rem;
+}
+
+.fileTools,
+.fileStatus {
+    gap: 0.3rem 0.88rem;
+}
+
+.filebar strong,
+.filebar a.current {
+    color: var(--ink);
+}
+
+.fileDetails,
+.fileStatus span {
+    color: var(--muted);
+}
+
+.filebar a {
+    text-decoration-color: var(--rule);
+}
+
+.filebar a:is(:hover, :focus-visible, .current) {
+    text-decoration-color: currentcolor;
+}
+
+.content {
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.callout {
+    margin-bottom: 1.75rem;
+    padding: 0.7rem 1rem 0.75rem;
+    border-left: 2px solid var(--gold);
+    background: var(--note);
+    color: #e0d6c5;
+}
+
+.callout strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+.name,
+.sectionTitle,
+.entryTitle {
+    color: var(--ink);
+    font-family: inherit;
+    font-weight: 650;
+}
+
+.name {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.045em;
+}
+
+.intro p {
+    max-width: 67ch;
+    margin-top: 0.55rem;
+}
+
+.profileLinks {
+    gap: 0.4rem 1.3rem;
+    margin-top: 0.75rem;
+}
+
+.section {
+    margin-top: 1.65rem;
+}
+
+.document .sectionTitle {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1rem;
+}
+
+.json {
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--rule);
+    background: #121513;
+    font: inherit;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.jsonKey {
+    color: #d8c294;
+}
+
+.jsonValue,
+.checklist code {
+    color: var(--link);
+}
+
+.experience {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.entryTitle {
+    font-size: 0.875rem;
+}
+
+.experience p {
+    max-width: 82ch;
+}
+
+.checklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.checklist code {
+    margin-right: 0.35em;
+    white-space: pre;
+}
+
+.document .comment {
+    margin-top: 1.2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 36rem) {
+    .page {
+        font-size: 0.825rem;
+    }
+}
