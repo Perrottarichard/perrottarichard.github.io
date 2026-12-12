@@ -1,37 +1,25 @@
-# Mantine Next.js template
+# Richard Perrotta’s portfolio
 
-This is a template for [Next.js](https://nextjs.org/) app router + [Mantine](https://mantine.dev/).
-If you want to use pages router instead, see [next-pages-template](https://github.com/mantinedev/next-pages-template).
+A Next.js and Mantine portfolio published at [perrottarichard.github.io](https://perrottarichard.github.io/).
 
-## Features
+## Local development
 
-This template comes with the following features:
+Use the Node.js version in `.nvmrc`, then install dependencies and start the development server.
 
-- [PostCSS](https://postcss.org/) with [mantine-postcss-preset](https://mantine.dev/styles/postcss-preset)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Storybook](https://storybook.js.org/)
-- [Jest](https://jestjs.io/) setup with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
-- ESLint setup with [eslint-config-mantine](https://github.com/mantinedev/eslint-config-mantine)
+```sh
+npm ci
+npm run dev
+```
 
-## npm scripts
+Run `npm test` for formatting, lint, and TypeScript checks.
 
-### Build and dev scripts
+## Static build and deployment
 
-- `dev` – start dev server
-- `build` – bundle application for production
-- `analyze` – analyzes application bundle with [@next/bundle-analyzer](https://www.npmjs.com/package/@next/bundle-analyzer)
+```sh
+npm run build
+python3 -m http.server --bind 127.0.0.1 --directory out 8000
+```
 
-### Testing scripts
+Open `http://127.0.0.1:8000/` to preview the export.
 
-- `typecheck` – checks TypeScript types
-- `lint` – runs ESLint
-- `prettier:check` – checks files with Prettier
-- `jest` – runs jest tests
-- `jest:watch` – starts jest watch
-- `test` – runs `jest`, `prettier:check`, `lint` and `typecheck` scripts
-
-### Other scripts
-
-- `storybook` – starts storybook dev server
-- `storybook:build` – build production storybook bundle to `storybook-static`
-- `prettier:write` – formats all files with Prettier
+In the repository’s **Settings → Pages**, set the source to **GitHub Actions**. The deploy workflow publishes `out/` on pushes to `main` and can also be run manually from the Actions tab.

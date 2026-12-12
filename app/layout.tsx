@@ -10,11 +10,11 @@ import { Providers } from '@/components/Providers/Providers';
 
 import '@fontsource/homemade-apple';
 
-const siteUrl = 'https://mangolatte.dev';
+const siteUrl = 'https://perrottarichard.github.io';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Mangolatte.dev',
+  title: 'Richard Perrotta — Full-Stack Engineer',
   description: 'Richard Perrotta — Full-Stack Engineer',
   keywords: [
     'Richard Perrotta',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: 'Richard Perrotta — Full-Stack Engineer',
     description:
       'From database to interface, I build applications and solve hard problems with code—and coffee.',
-    siteName: 'Mangolatte.dev',
+    siteName: 'Richard Perrotta',
     images: [{ url: '/assets/mecoffee.jpeg', width: 1200, height: 630, alt: 'Richard Perrotta' }],
   },
   twitter: {
