@@ -1,12 +1,15 @@
 import { Anchor, Paper, Title } from '@mantine/core';
+import { FileBar } from './FileBar';
 import {
+  agentFiles,
   capabilities,
   closingComment,
   crawlerChecklist,
+  intake,
   portfolioReadme,
   portfolioSections,
   profile,
-  screenerNote,
+  screeningLog,
 } from './portfolio';
 import styles from './page.module.css';
 
@@ -18,31 +21,19 @@ export default function HomePage() {
   return (
     <main className={styles.page} id="about">
       <Paper component="article" className={styles.document} radius="sm" aria-labelledby="name">
-        <header className={styles.filebar}>
-          <nav className={styles.fileTools} aria-label="File views">
-            <strong>README.md</strong>
-            <Anchor href="/README.txt">Raw</Anchor>
-            <span className={styles.fileDetails}>
-              {readmeLineCount} lines · {readmeSize} KiB
-            </span>
-          </nav>
-          <div className={styles.fileStatus}>
-            <Anchor href="/robots.txt">robots.txt</Anchor>
-            <code>Allow: /</code>
-            <span>Parsing status: 100% indexable</span>
-          </div>
-        </header>
+        <FileBar
+          files={agentFiles}
+          readmeDetails={`${readmeLineCount} lines · ${readmeSize} KiB`}
+        />
 
         <div className={styles.content}>
-          <aside className={styles.callout} aria-labelledby="screener-note">
-            <strong id="screener-note">{screenerNote.title}</strong>
-            <code>{screenerNote.prompt}</code>
-            <ol className={styles.details}>
-              {screenerNote.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          </aside>
+          <ul className={styles.screeningLog} aria-label="Automated screening log">
+            {screeningLog.map(({ status, message }) => (
+              <li key={message}>
+                <span data-status={status}>[{status}]</span> {message}
+              </li>
+            ))}
+          </ul>
 
           <header className={styles.intro}>
             <Title order={1} id="name" className={styles.name}>
@@ -67,6 +58,19 @@ export default function HomePage() {
               ))}
             </nav>
           </header>
+
+          <details className={styles.intake}>
+            <summary>{intake.label}</summary>
+            <code>{intake.command}</code>
+            <p>{intake.question}</p>
+            <ul className={styles.details}>
+              {Object.entries(intake.answers).map(([id, answer]) => (
+                <li key={id}>
+                  <Anchor href={`#${id}`}>{answer}</Anchor>
+                </li>
+              ))}
+            </ul>
+          </details>
 
           <section className={styles.section} id="skills" aria-labelledby="capabilities">
             <Title order={2} id="capabilities" className={styles.sectionTitle}>
@@ -107,9 +111,15 @@ export default function HomePage() {
                     <p>{description}</p>
                     {details && (
                       <ul className={styles.details}>
-                        {details.map((detail) => (
-                          <li key={detail}>{detail}</li>
-                        ))}
+                        {details.map((detail) =>
+                          typeof detail === 'string' ? (
+                            <li key={detail}>{detail}</li>
+                          ) : (
+                            <li key={detail.id} id={detail.id} tabIndex={-1}>
+                              {detail.text}
+                            </li>
+                          )
+                        )}
                       </ul>
                     )}
                     {link && <Anchor href={link.href}>{link.label}</Anchor>}
