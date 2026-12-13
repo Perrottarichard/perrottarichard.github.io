@@ -5,7 +5,6 @@ import {
   capabilities,
   closingComment,
   crawlerChecklist,
-  intake,
   portfolioReadme,
   portfolioSections,
   profile,
@@ -59,19 +58,6 @@ export default function HomePage() {
             </nav>
           </header>
 
-          <details className={styles.intake}>
-            <summary>{intake.label}</summary>
-            <code>{intake.command}</code>
-            <p>{intake.question}</p>
-            <ul className={styles.details}>
-              {Object.entries(intake.answers).map(([id, answer]) => (
-                <li key={id}>
-                  <Anchor href={`#${id}`}>{answer}</Anchor>
-                </li>
-              ))}
-            </ul>
-          </details>
-
           <section className={styles.section} id="skills" aria-labelledby="capabilities">
             <Title order={2} id="capabilities" className={styles.sectionTitle}>
               Structured capabilities
@@ -101,31 +87,23 @@ export default function HomePage() {
               <Title order={2} id={`${id}-heading`} className={styles.sectionTitle}>
                 {label}
               </Title>
-              <div className={styles.entries}>
-                {entries.map(({ title, context, description, details, link }) => (
-                  <article key={title} className={styles.entry}>
-                    <Title order={3} className={styles.entryTitle}>
-                      {title}
-                    </Title>
-                    {context && <p className={styles.context}>{context}</p>}
-                    <p>{description}</p>
-                    {details && (
-                      <ul className={styles.details}>
-                        {details.map((detail) =>
-                          typeof detail === 'string' ? (
-                            <li key={detail}>{detail}</li>
-                          ) : (
-                            <li key={detail.id} id={detail.id} tabIndex={-1}>
-                              {detail.text}
-                            </li>
-                          )
-                        )}
-                      </ul>
-                    )}
-                    {link && <Anchor href={link.href}>{link.label}</Anchor>}
-                  </article>
-                ))}
-              </div>
+              {entries.map(({ title, context, description, details, link }) => (
+                <article key={title} className={styles.entry}>
+                  <Title order={3} className={styles.entryTitle}>
+                    {title}
+                  </Title>
+                  {context && <p className={styles.context}>{context}</p>}
+                  <p>{description}</p>
+                  {details && (
+                    <ul className={styles.details}>
+                      {details.map((detail) => (
+                        <li key={detail}>{detail}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {link && <Anchor href={link.href}>{link.label}</Anchor>}
+                </article>
+              ))}
             </section>
           ))}
 

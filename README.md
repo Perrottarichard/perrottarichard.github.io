@@ -1,6 +1,8 @@
 # Richard Perrotta’s portfolio
 
-A static portfolio for Richard Perrotta, built with Next.js App Router, TypeScript, Mantine, and CSS Modules. The homepage presents the profile in a dark, single-column README layout. GitHub Pages serves the exported files without a running Next.js server. [Visit the portfolio](https://perrottarichard.github.io/).
+[Visit the portfolio](https://perrottarichard.github.io/) · [View the plain-text version](https://perrottarichard.github.io/README.txt)
+
+This portfolio uses the Next.js App Router, TypeScript, Mantine, and CSS Modules. A single content source generates both the README-style homepage and its plain-text Markdown export. GitHub Pages serves both as static files.
 
 ## Local development
 
@@ -18,15 +20,14 @@ Open [localhost:3000](http://localhost:3000/).
 | File | Purpose |
 | --- | --- |
 | [`app/portfolio.ts`](app/portfolio.ts) | Shared profile, links, capabilities JSON, experience, crawler checklist, and Markdown generation. |
-| [`app/page.tsx`](app/page.tsx) and [`app/page.module.css`](app/page.module.css) | Homepage and styles for the file bar, navigation, and profile sections. |
+| [`app/page.tsx`](app/page.tsx) and [`app/page.module.css`](app/page.module.css) | Homepage layout, profile sections, and styles. |
+| [`app/FileBar.tsx`](app/FileBar.tsx) | Raw and crawler links, file details, and expandable file previews. |
 | [`app/README.txt/route.ts`](app/README.txt/route.ts) | Plain-text output for the homepage’s Raw link. |
 | [`app/layout.tsx`](app/layout.tsx) and [`app/robots.ts`](app/robots.ts) | Page metadata, dark color scheme, and crawler rules. |
 | [`public/`](public/) | Downloadable résumé and static assets. |
 | [`next.config.mjs`](next.config.mjs) | Next.js static export settings. |
 
-Edit profile content in `app/portfolio.ts`. If you add a section, render it in `app/page.tsx` and include it in `portfolioReadme` using the same data. The file bar calculates its line count and size from that generated text. This repository README serves as the maintainer guide.
-
-Review the full résumé and current project inventory before rewriting profile content. Verify claims against their sources, describe proprietary work through Richard’s public responsibilities and outcomes, and restore removed projects only at Richard’s direction. Keep the screener joke brief and preserve the monospace layout, text navigation, structured capabilities, and crawler checklist.
+Edit profile content in `app/portfolio.ts`. Adding an entry to `portfolioSections` updates both views automatically. The homepage calculates the file bar’s line count and size from the generated `portfolioReadme` text.
 
 When replacing the résumé, put the new PDF in `public/` and update `profile.links` if its filename changes. Check the PDF path in both views.
 
@@ -46,8 +47,8 @@ The build writes the GitHub Pages export to `out/`. The test script checks forma
 
 ## Review and deploy
 
-Review the local diff and give Richard a preview or exact review steps, plus the results of your checks. Wait for explicit sign-off before marking the change final or publishing. Get separate approval before each remote Git operation, including reads. Identify the exact operation, remote, ref, and expected effect in each approval request.
+See [AGENTS.md](AGENTS.md) for content guidelines and the review process. Changes require maintainer sign-off before publication. Each remote Git operation, including reads, requires separate approval.
 
 Set the publishing source in **Settings → Pages** to **GitHub Actions**. The [deploy workflow](.github/workflows/deploy-pages.yml) builds and publishes `out/` after pushes to `main` and can also be run manually from **Actions**.
 
-After an approved deployment, verify the live homepage, Raw and crawler routes, and any changed links. Send the live result to Richard for final validation.
+After deployment, check the live homepage, Raw export, crawler rules, and any changed links before final maintainer review.

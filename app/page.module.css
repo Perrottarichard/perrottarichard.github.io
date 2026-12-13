@@ -6,7 +6,6 @@
     --copy: #c2c9c0;
     --muted: #a7b2a7;
     --link: #bed6bf;
-    --note: #29241b;
     --gold: #e0bc83;
 
     padding: clamp(0.75rem, 4vw, 3.3rem) clamp(0.65rem, 3vw, 2.25rem);
@@ -29,18 +28,18 @@
     margin: 0;
 }
 
-.document :is(a, button, summary) {
+.document :is(a, button) {
     color: var(--link);
     font-size: inherit;
     text-decoration: underline;
     text-underline-offset: 0.23em;
 }
 
-.document :is(a, button, summary):hover {
+.document :is(a, button):hover {
     color: var(--ink);
 }
 
-.document :is(a, button, summary):focus-visible {
+.document :is(a, button):focus-visible {
     outline: 1px solid var(--gold);
     outline-offset: 4px;
 }
@@ -175,32 +174,6 @@
     text-decoration-color: var(--rule);
 }
 
-.intake {
-    margin-top: 1rem;
-}
-
-.intake summary {
-    width: fit-content;
-    cursor: pointer;
-    text-decoration-color: var(--rule);
-}
-
-.intake summary::marker,
-.intake li::marker {
-    color: var(--gold);
-}
-
-.intake code {
-    display: block;
-    margin-block: 0.75rem 0.35rem;
-    color: var(--muted);
-    overflow-wrap: anywhere;
-}
-
-.intake li {
-    list-style-type: '› ';
-}
-
 .section {
     margin-top: 1.9rem;
     scroll-margin-block-start: 1rem;
@@ -243,13 +216,13 @@
     font-size: 0.93rem;
 }
 
-.entry > p:not(.context) {
-    margin-top: 0.35rem;
-}
-
 .entry p,
 .details {
     max-width: 92ch;
+}
+
+.entry > p:not(.context) {
+    margin-top: 0.35rem;
 }
 
 .context {
@@ -264,16 +237,6 @@
 
 .details li + li {
     margin-top: 0.2rem;
-}
-
-.details li[id] {
-    scroll-margin-block-start: 25vh;
-}
-
-.details li:target {
-    background: var(--note);
-    color: var(--gold);
-    box-shadow: 0 0 0 0.2rem var(--note);
 }
 
 .entry > a {
@@ -298,7 +261,7 @@
     font-size: 0.8rem;
 }
 
-@media (max-width: 36rem) {
+@media (width <= 36rem) {
     .page {
         font-size: 0.825rem;
     }

@@ -46,18 +46,6 @@ export const agentFiles = [
   },
 ];
 
-export const intake = {
-  label: 'Run interactive intake',
-  command: '/clarify-requirements --interactive',
-  question: 'What finally got the headcount approved?',
-  answers: {
-    'deployment-automation': 'Our builds run on GitHub Actions. Our deployments run on Dave.',
-    'campaign-dashboard': 'Five ad platforms. Six versions of the truth.',
-    'self-service-analytics': 'Our self-service analytics platform is a Slack message to Dave.',
-    'operations-handoff': 'Dave has requested PTO.',
-  },
-};
-
 export const capabilities = [
   '{',
   `  "role": ${JSON.stringify(profile.role)},`,
@@ -75,13 +63,11 @@ export const capabilities = [
   '}',
 ].join('\n');
 
-type PortfolioDetail = string | { id: keyof typeof intake.answers; text: string };
-
 type PortfolioEntry = {
   title: string;
   context?: string;
   description: string;
-  details?: readonly PortfolioDetail[];
+  details?: readonly string[];
   link?: { href: string; label: string };
 };
 
@@ -105,10 +91,7 @@ export const portfolioSections: readonly PortfolioSection[] = [
           'Build and maintain features across the React customer portal, NestJS APIs, and PostgreSQL data layer.',
           'Work directly with business stakeholders and engineering teams across the software development lifecycle, from scoping requirements and designing solutions to implementing, testing, deploying, and supporting changes in production.',
           'Maintain and evolve Adpost’s application architecture and AWS infrastructure.',
-          {
-            id: 'operations-handoff',
-            text: 'Lead the transition of Adpost’s AWS workloads and operational ownership to iQor, working with security and compliance teams to meet enterprise requirements.',
-          },
+          'Lead the transition of Adpost’s AWS workloads and operational ownership to iQor, working with security and compliance teams to meet enterprise requirements.',
           'Represent Adpost in enterprise architecture and Change Advisory Board reviews, evaluating technical dependencies, implementation risks, and recovery options.',
           'Plan production deployments, release validation, and rollback procedures across services.',
         ],
@@ -120,15 +103,9 @@ export const portfolioSections: readonly PortfolioSection[] = [
           'Led frontend development for Adpost’s multi-tenant customer portal and built APIs, data pipelines, and internal reporting tools.',
         details: [
           'Ran containerized data collectors on Amazon ECS, scheduled AWS Lambda functions for support alerts and data synchronization, and configured CloudWatch alarms.',
-          {
-            id: 'deployment-automation',
-            text: 'Automated deployments with GitHub Actions and used Docker for local development. Wrote Bash scripts to adjust development capacity and manage AWS costs.',
-          },
+          'Automated deployments with GitHub Actions and used Docker for local development. Wrote Bash scripts to adjust development capacity and manage AWS costs.',
           'Built NestJS REST APIs with SQL and Sequelize. Wrote ETL scripts to merge separate Sanity CMS projects into one dataset for multiple publishers.',
-          {
-            id: 'self-service-analytics',
-            text: 'Built a reporting service that lets colleagues query business data in plain English. It uses vector search and retrieval-augmented generation (RAG) to translate questions into SQL.',
-          },
+          'Built a reporting service that lets colleagues query business data in plain English. It uses vector search and retrieval-augmented generation (RAG) to translate questions into SQL.',
           'Built reusable forms with React Hook Form and Material UI, managed query caching with RTK Query, and maintained Next.js applications in an Nx monorepo.',
           'Scoped features with product and engineering teams and integrated Stripe, Twilio, Google Maps, Google Places, and reCAPTCHA Enterprise.',
         ],
@@ -165,10 +142,7 @@ export const portfolioSections: readonly PortfolioSection[] = [
         description:
           'Businesses use Adpost to track campaigns and update their directory listings. Administrators manage accounts, send reports in bulk, and control access by role and subscription.',
         details: [
-          {
-            id: 'campaign-dashboard',
-            text: 'Built a dashboard where customers can review metrics from Google Ads, Meta, X, Nextdoor, and StackAdapt over custom date ranges.',
-          },
+          'Built a dashboard where customers can review metrics from Google Ads, Meta, X, Nextdoor, and StackAdapt over custom date ranges.',
           'Automated report delivery and built an event-driven email system for notifications and marketing. It tracks delivery, manages suppression lists, and honors unsubscribe requests.',
           'Integrated HubSpot so teams could automate marketing workflows and analyze customer data.',
         ],
@@ -258,7 +232,7 @@ const sectionsMarkdown = portfolioSections.map(({ label, entries }) => {
       `### ${title}`,
       context,
       description,
-      details?.map((detail) => `- ${typeof detail === 'string' ? detail : detail.text}`).join('\n'),
+      details?.map((detail) => `- ${detail}`).join('\n'),
       link && `[${link.label}](${link.href})`,
     ]
       .filter(Boolean)
@@ -279,16 +253,6 @@ export const portfolioReadme = [
   profile.description,
   '',
   profileLinks.join(' · '),
-  '',
-  `## ${intake.label}`,
-  '',
-  `\`${intake.command}\``,
-  '',
-  intake.question,
-  '',
-  ...Object.entries(intake.answers).map(
-    ([id, answer]) => `- [${answer}](${profile.siteUrl}/#${id})`
-  ),
   '',
   '## Structured capabilities',
   '',
