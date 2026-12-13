@@ -100,16 +100,17 @@ export const portfolioSections: readonly PortfolioSection[] = [
         title: `${profile.role} · iQor`,
         context: '2026–Present · Nashville, Tennessee',
         description:
-          'I have technical ownership of Adpost’s architecture, deployments, and production operations.',
+          'Serve as Adpost’s lead engineer and technical subject matter expert, with responsibility for full-stack application development, AWS infrastructure, and production operations.',
         details: [
-          'Design and implement changes across the customer portal, backend services, and AWS infrastructure.',
+          'Build and maintain features across the React customer portal, NestJS APIs, and PostgreSQL data layer.',
+          'Work directly with business stakeholders and engineering teams across the software development lifecycle, from scoping requirements and designing solutions to implementing, testing, deploying, and supporting changes in production.',
+          'Maintain and evolve Adpost’s application architecture and AWS infrastructure.',
           {
             id: 'operations-handoff',
-            text: 'Lead the transfer of Adpost’s AWS operations to iQor, working with security and compliance teams to meet enterprise requirements.',
+            text: 'Lead the transition of Adpost’s AWS workloads and operational ownership to iQor, working with security and compliance teams to meet enterprise requirements.',
           },
-          'Plan deployments across services, define how to verify each release, and prepare rollback procedures.',
-          'Represent Adpost in architecture and Change Advisory Board reviews, explaining dependencies, implementation risks, and recovery options.',
-          'Work directly with business and engineering teams to turn requirements into designs and implementation plans.',
+          'Represent Adpost in enterprise architecture and Change Advisory Board reviews, evaluating technical dependencies, implementation risks, and recovery options.',
+          'Plan production deployments, release validation, and rollback procedures across services.',
         ],
       },
       {
