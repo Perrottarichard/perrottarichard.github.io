@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "analyze": "ANALYZE=true npm run build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "lint": "npm run eslint && npm run stylelint",
     "eslint": "eslint .",
     "stylelint": "stylelint '**/*.css' --cache",
