@@ -3,8 +3,8 @@ import {
   capabilities,
   closingComment,
   crawlerChecklist,
-  experience,
   portfolioReadme,
+  portfolioSections,
   profile,
   screenerNote,
 } from './portfolio';
@@ -21,9 +21,6 @@ export default function HomePage() {
         <header className={styles.filebar}>
           <nav className={styles.fileTools} aria-label="File views">
             <strong>README.md</strong>
-            <Anchor href="/" className={styles.current} aria-current="page">
-              Preview
-            </Anchor>
             <Anchor href="/README.txt">Raw</Anchor>
             <span className={styles.fileDetails}>
               {readmeLineCount} lines · {readmeSize} KiB
@@ -39,17 +36,32 @@ export default function HomePage() {
         <div className={styles.content}>
           <aside className={styles.callout} aria-labelledby="screener-note">
             <strong id="screener-note">{screenerNote.title}</strong>
-            <p>{screenerNote.text}</p>
+            <code>{screenerNote.prompt}</code>
+            <ol className={styles.details}>
+              {screenerNote.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
           </aside>
 
           <header className={styles.intro}>
             <Title order={1} id="name" className={styles.name}>
               {profile.name}
             </Title>
+            <p>
+              <strong>{profile.headline}</strong>
+            </p>
             <p>{profile.description}</p>
             <nav className={styles.profileLinks} aria-label="Profile links">
               {profile.links.map(({ href, label }) => (
                 <Anchor key={label} href={href}>
+                  {label}
+                </Anchor>
+              ))}
+            </nav>
+            <nav className={styles.sectionLinks} aria-label="On this page">
+              {portfolioSections.map(({ id, label }) => (
+                <Anchor key={id} href={`#${id}`}>
                   {label}
                 </Anchor>
               ))}
@@ -80,21 +92,32 @@ export default function HomePage() {
             </pre>
           </section>
 
-          <section className={styles.section} id="projects" aria-labelledby="experience">
-            <Title order={2} id="experience" className={styles.sectionTitle}>
-              Experience
-            </Title>
-            <div className={styles.experience}>
-              {experience.map(({ title, description }) => (
-                <article key={title}>
-                  <Title order={3} className={styles.entryTitle}>
-                    {title}
-                  </Title>
-                  <p>{description}</p>
-                </article>
-              ))}
-            </div>
-          </section>
+          {portfolioSections.map(({ id, label, entries }) => (
+            <section key={id} id={id} className={styles.section} aria-labelledby={`${id}-heading`}>
+              <Title order={2} id={`${id}-heading`} className={styles.sectionTitle}>
+                {label}
+              </Title>
+              <div className={styles.entries}>
+                {entries.map(({ title, context, description, details, link }) => (
+                  <article key={title} className={styles.entry}>
+                    <Title order={3} className={styles.entryTitle}>
+                      {title}
+                    </Title>
+                    {context && <p className={styles.context}>{context}</p>}
+                    <p>{description}</p>
+                    {details && (
+                      <ul className={styles.details}>
+                        {details.map((detail) => (
+                          <li key={detail}>{detail}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {link && <Anchor href={link.href}>{link.label}</Anchor>}
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
 
           <section className={styles.section} aria-labelledby="crawler-checklist">
             <Title order={2} id="crawler-checklist" className={styles.sectionTitle}>

@@ -6,7 +6,7 @@ import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
 import { Providers } from '@/components/Providers/Providers';
 import { profile } from './portfolio';
 
-const title = `${profile.name} — ${profile.role}`;
+const title = `${profile.name} — ${profile.headline}`;
 const portrait = { url: '/assets/mecoffee.jpeg', width: 220, height: 220, alt: profile.name };
 
 export const metadata: Metadata = {

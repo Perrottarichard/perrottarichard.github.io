@@ -48,7 +48,8 @@
 .filebar,
 .fileTools,
 .fileStatus,
-.profileLinks {
+.profileLinks,
+.sectionLinks {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -68,8 +69,7 @@
     gap: 0.3rem 0.88rem;
 }
 
-.filebar strong,
-.filebar a.current {
+.filebar strong {
     color: var(--ink);
 }
 
@@ -82,7 +82,7 @@
     text-decoration-color: var(--rule);
 }
 
-.filebar a:is(:hover, :focus-visible, .current) {
+.filebar a:is(:hover, :focus-visible) {
     text-decoration-color: currentcolor;
 }
 
@@ -132,8 +132,20 @@
     margin-top: 0.75rem;
 }
 
+.sectionLinks {
+    gap: 0.35rem 1.1rem;
+    margin-top: 0.85rem;
+    font-size: 0.78rem;
+}
+
+.sectionLinks a {
+    color: var(--muted);
+    text-decoration-color: var(--rule);
+}
+
 .section {
-    margin-top: 1.65rem;
+    margin-top: 1.9rem;
+    scroll-margin-block-start: 1rem;
 }
 
 .document .sectionTitle {
@@ -163,17 +175,42 @@
     color: var(--link);
 }
 
-.experience {
-    display: grid;
-    gap: 0.65rem;
+.entry + .entry {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
 }
 
 .entryTitle {
-    font-size: 0.875rem;
+    font-size: 0.93rem;
 }
 
-.experience p {
-    max-width: 82ch;
+.entry > p:not(.context) {
+    margin-top: 0.35rem;
+}
+
+.entry p,
+.details {
+    max-width: 92ch;
+}
+
+.context {
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.details {
+    margin-block: 0.35rem 0;
+    padding-inline-start: 1.35em;
+}
+
+.details li + li {
+    margin-top: 0.2rem;
+}
+
+.entry > a {
+    display: inline-block;
+    margin-top: 0.35rem;
 }
 
 .checklist {

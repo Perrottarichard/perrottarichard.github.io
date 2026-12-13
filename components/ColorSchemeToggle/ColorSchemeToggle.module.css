@@ -1,8 +1,0 @@
-.actionIcon {
-    color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-yellow-4));
-}
-
-.actionIcon:hover {
-    color: var(--mantine-color-orange-6);
-    background-color: light-dark(rgb(248, 54, 0, 0.08), rgb(248, 54, 0, 0.14));
-}
