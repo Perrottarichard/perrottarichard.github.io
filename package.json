@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "analyze": "ANALYZE=true next build",
+    "build": "next build --webpack",
+    "analyze": "ANALYZE=true npm run build",
     "typecheck": "tsc --noEmit",
     "lint": "npm run eslint && npm run stylelint",
-    "eslint": "next lint",
+    "eslint": "eslint .",
     "stylelint": "stylelint '**/*.css' --cache",
     "prettier:check": "prettier --check \"**/*.{ts,tsx}\"",
     "prettier:write": "prettier --write \"**/*.{ts,tsx}\"",
@@ -17,16 +17,17 @@
   "dependencies": {
     "@mantine/core": "^8.2.2",
     "@mantine/hooks": "^8.2.2",
-    "@next/bundle-analyzer": "^15.3.3",
-    "next": "15.3.6",
-    "react": "19.1.2",
-    "react-dom": "19.1.2"
+    "@next/bundle-analyzer": "16.5.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.29.0",
     "@ianvs/prettier-plugin-sort-imports": "^4.4.2",
     "@types/node": "^22.13.11",
-    "@types/react": "19.1.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "eslint": "^9.32.0",
     "eslint-config-mantine": "^4.0.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
