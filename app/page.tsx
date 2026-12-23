@@ -28,6 +28,16 @@ function stepTiming(index: number) {
   return { animationDelay: `calc(var(--typing-time) + ${index} * var(--parse-step))` };
 }
 
+function BulletList({ items }: { items: readonly string[] }) {
+  return (
+    <ul className={styles.details}>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
 export default function HomePage() {
   // Offsets are relative to the final indexing step. Reserve one interval per JSON row.
   let offset = 200;
@@ -133,33 +143,28 @@ export default function HomePage() {
                 </Title>
                 {'json' in section && <Capabilities source={section.json} start={jsonStart} />}
                 {'entries' in section &&
-                  section.entries.map(({ title, context, description, details, link }) => {
-                    const list = details && (
-                      <ul className={styles.details}>
-                        {details.map((detail) => (
-                          <li key={detail}>{detail}</li>
-                        ))}
-                      </ul>
-                    );
-                    return (
-                      <article key={title} {...nextBlock(140)} className={styles.entry}>
-                        <Title order={3} className={styles.entryTitle}>
-                          {title}
-                        </Title>
-                        {context && <p className={styles.context}>{context}</p>}
-                        <p>{description}</p>
-                        {list && id === 'experience' ? (
-                          <details className={styles.responsibilities}>
-                            <summary>Responsibilities</summary>
-                            {list}
-                          </details>
-                        ) : (
-                          list
-                        )}
-                        {link && <Anchor href={link.href}>{link.label}</Anchor>}
-                      </article>
-                    );
-                  })}
+                  section.entries.map(({ title, context, description, details, groups, link }) => (
+                    <article key={title} {...nextBlock(140)} className={styles.entry}>
+                      <Title order={3} className={styles.entryTitle}>
+                        {title}
+                      </Title>
+                      {context && <p className={styles.context}>{context}</p>}
+                      {description && <p>{description}</p>}
+                      {details && <BulletList items={details} />}
+                      {groups?.map((group, index) => (
+                        <details
+                          key={group.label}
+                          className={styles.projectGroup}
+                          open={index === 0}
+                        >
+                          <summary>{group.label}</summary>
+                          {group.description && <p>{group.description}</p>}
+                          <BulletList items={group.bullets} />
+                        </details>
+                      ))}
+                      {link && <Anchor href={link.href}>{link.label}</Anchor>}
+                    </article>
+                  ))}
               </section>
             );
           })}

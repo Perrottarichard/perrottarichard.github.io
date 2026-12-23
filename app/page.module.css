@@ -258,6 +258,7 @@
     max-width: 92ch;
 }
 
+.projectGroup > p,
 .entry > p:not(.context) {
     margin-top: 0.35rem;
 }
@@ -272,7 +273,7 @@
     padding-inline-start: 1.35em;
 }
 
-.responsibilities summary {
+.projectGroup summary {
     width: fit-content;
     margin-top: 0.35em;
     color: var(--link);

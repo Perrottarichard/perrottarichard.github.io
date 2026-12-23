@@ -50,28 +50,25 @@ export const agentFiles = [
 
 export const capabilities = [
   '{',
-  `  "name": ${JSON.stringify(profile.name)},`,
-  '  "location": "Nashville, TN",',
-  `  "currently": {"company": "iQor", "project": "Adpost", "role": ${JSON.stringify(profile.role)}},`,
-  '  "focus": ["DevOps", "Technical leadership", "Full-stack engineering"],',
-  '  "primary": ["Cloud infrastructure", "Backend engineering", "Production operations"],',
-  '  "exploring": ["Applied AI", "Agentic workflows"],',
-  '  "domains": ["Ad tech", "Marketing automation", "Digital publishing"],',
-  '  "cloud_and_devops": ["AWS", "Cloud migration", "Security hardening", "Docker", "GitHub Actions", "CI/CD", "Monitoring and logging"],',
-  '  "backend": ["Node.js", "NestJS", "Express", "C#", "ASP.NET Core", "REST APIs", "Background jobs", "Event-driven email"],',
-  '  "data": ["PostgreSQL", "Oracle PL/SQL", "SQL Server", "MongoDB", "Data modeling", "ETL"],',
-  '  "technical_leadership": ["Technical ownership", "Requirements and scoping", "Prototyping", "Architecture reviews", "Release and recovery planning"],',
-  '  "applied_ai": ["Natural language to SQL (NL2SQL)", "Agentic RAG", "Vector search", "Embeddings", "Agent workflows and skills", "AI-generated landing flows"],',
-  '  "sales_and_marketing_ops": ["Lead capture and enrichment", "HubSpot CRM handoff", "Campaign analytics", "Automated reporting", "Content syndication"],',
-  '  "frontend": ["TypeScript", "React", "Next.js", "Redux", "RTK Query", "Material UI", "Tailwind CSS", "Data visualization"]',
+  '  "infrastructure": ["AWS", "ECS", "Elastic Beanstalk", "RDS", "Route 53"],',
+  '  "iac": ["CloudFormation"],',
+  '  "devops": ["GitHub Actions", "Docker", "CloudWatch", "Bash"],',
+  '  "security": ["IAM", "OIDC", "AWS WAF", "ACM"],',
+  '  "messaging": ["SQS", "SNS", "SES"],',
+  '  "languages": ["TypeScript", "JavaScript", "C#", "SQL", "PL/SQL"],',
+  '  "backend": ["Node.js", "NestJS", "Express", "ASP.NET Core"],',
+  '  "databases": ["PostgreSQL", "Oracle Database", "SQL Server", "MongoDB"],',
+  '  "applied_ai": ["OpenAI Agents SDK", "RAG", "Vector search", "NL2SQL"],',
+  '  "frontend": ["React", "Next.js", "Redux", "RTK Query", "Material UI", "Tailwind CSS"]',
   '}',
 ].join('\n');
 
 type PortfolioEntry = {
   title: string;
   context?: string;
-  description: string;
+  description?: string;
   details?: readonly string[];
+  groups?: readonly { label: string; description?: string; bullets: readonly string[] }[];
   link?: { href: string; label: string };
 };
 
@@ -81,74 +78,45 @@ type PortfolioSection = { id: string; label: string } & (
 );
 
 export const portfolioSections: readonly PortfolioSection[] = [
-  { id: 'skills', label: 'Technical interests & stack', json: capabilities },
-  {
-    id: 'experience',
-    label: 'Professional background',
-    entries: [
-      {
-        title: `${profile.role} · iQor`,
-        context: '2026–Present · Nashville, Tennessee',
-        description:
-          'I lead engineering for Adpost, from application development through production releases.',
-        details: [
-          'Build and maintain features across the React customer portal, NestJS APIs, and PostgreSQL data layer.',
-          'Work directly with business stakeholders and engineering teams across the software development lifecycle, from scoping requirements and designing solutions to implementing, testing, deploying, and supporting changes in production.',
-          'Maintain and evolve Adpost’s application architecture and AWS infrastructure.',
-          'Lead the transition of Adpost’s AWS workloads and operational ownership to iQor, working with security and compliance teams to meet enterprise requirements.',
-          'Represent Adpost in enterprise architecture and Change Advisory Board reviews, evaluating technical dependencies, implementation risks, and recovery options.',
-          'Plan production deployments, release validation, and rollback procedures across services.',
-        ],
-      },
-      {
-        title: 'Senior Software Engineer · Jumpcrew',
-        context: '2022–2026 · Nashville, Tennessee',
-        description:
-          'Led frontend development for Adpost’s multi-tenant customer portal and built APIs, data pipelines, and internal reporting tools.',
-        details: [
-          'Ran containerized data collectors on Amazon ECS, scheduled AWS Lambda functions for support alerts and data synchronization, and configured CloudWatch alarms.',
-          'Automated deployments with GitHub Actions and used Docker for local development. Wrote Bash scripts to adjust development capacity and manage AWS costs.',
-          'Built NestJS REST APIs with SQL and Sequelize. Wrote ETL scripts to merge separate Sanity CMS projects into one dataset for multiple publishers.',
-          'Built a reporting service that lets colleagues query business data in plain English. It uses vector search and retrieval-augmented generation (RAG) to translate questions into SQL.',
-          'Built reusable forms with React Hook Form and Material UI, managed query caching with RTK Query, and maintained Next.js applications in an Nx monorepo.',
-          'Scoped features with product and engineering teams and integrated Stripe, Twilio, Google Maps, Google Places, and reCAPTCHA Enterprise.',
-        ],
-      },
-      {
-        title: 'Software Developer · INF Systems and Engineering',
-        context: '2021–2022 · Bangkok, Thailand',
-        description:
-          'Built internal enterprise web applications with React, ASP.NET Core, and Oracle PL/SQL, integrating with clients’ existing systems.',
-        details: [
-          'Translated Figma designs and client requirements into React interfaces for creating, editing, submitting, and cancelling material transactions, using Redux for state management.',
-          'Built REST APIs using Entity Framework Core and Dapper. Wrote database queries and scripts for Oracle and Microsoft SQL Server.',
-          'Delivered an administrative module that let staff create, edit, and remove instructional documentation inside the application.',
-        ],
-      },
-      {
-        title: 'Full Stack Developer · Freelance',
-        context: '2019–2021 · Chiang Mai, Thailand',
-        description: 'Took web and Android projects from concept and design through deployment.',
-        details: [
-          'Designed interfaces and built React web UIs with JavaScript, HTML, and CSS.',
-          'Managed Node.js and Express services, modeled data with MongoDB and Mongoose, and implemented JWT authentication and password hashing.',
-        ],
-      },
-    ],
-  },
+  { id: 'skills', label: 'Technical stack', json: capabilities },
   {
     id: 'projects',
     label: 'Projects',
     entries: [
       {
         title: 'Adpost',
-        context: 'Campaign analytics and content management',
         description:
-          'Businesses use Adpost to track campaigns and update their directory listings. Administrators manage accounts, send reports in bulk, and control access by role and subscription.',
-        details: [
-          'Built a dashboard where customers can review metrics from Google Ads, Meta, X, Nextdoor, and StackAdapt over custom date ranges.',
-          'Automated report delivery and built an event-driven email system for notifications and marketing. It tracks delivery, manages suppression lists, and honors unsubscribe requests.',
-          'Integrated HubSpot so teams could automate marketing workflows and analyze customer data.',
+          'Adpost is a multi-tenant advertising platform that centralizes campaign analytics, client account management, reporting, and marketing automation.',
+        groups: [
+          {
+            label: 'Infrastructure & DevOps',
+            bullets: [
+              'Manage production workloads across Amazon ECS, Elastic Beanstalk, and RDS.',
+              'Built CI/CD pipelines using GitHub Actions with automated testing, deployment gates, and rollback workflows.',
+              'Implemented least-privilege IAM policies, OIDC authentication, network access controls, and web application firewall rules.',
+              'Configured CloudWatch metrics and alarms to monitor application health and detect failures in scheduled data ingestion workloads.',
+            ],
+          },
+          {
+            label: 'Application services & automation',
+            bullets: [
+              'Developed the React customer portal and NestJS APIs supporting campaign analytics, automated reporting, and role- and subscription-based access controls.',
+              'Built scheduled ECS workloads to collect advertising performance data from Google Ads, Meta Ads, StackAdapt, X, and Nextdoor, with automated retries and API rate-limit handling.',
+              'Designed and implemented a webhook-driven system that automatically pauses or resumes advertising across multiple providers in response to Maxio billing events.',
+              'Integrated Amazon SES feedback events with SNS and SQS to support email delivery monitoring and suppression management within Adpost.',
+              'Integrated HubSpot to automate marketing workflows and support customer data analysis.',
+            ],
+          },
+          {
+            label: 'Natural-language database interface (beta)',
+            description:
+              'An internal reporting tool that allows sales, product, operations, and account management teams to query client data in plain English.',
+            bullets: [
+              'Architected a multi-agent system using the OpenAI Agents SDK to coordinate SQL generation, validation, and correction.',
+              'Designed a vector retrieval system that supplies agents with relevant business definitions, reference SQL queries, and database schema information.',
+              'Implemented self-correcting query validation loops and deterministic safeguards that restrict execution to read-only SQL.',
+            ],
+          },
         ],
         link: {
           label: 'Adpost in iQor’s acquisition announcement',
@@ -157,36 +125,67 @@ export const portfolioSections: readonly PortfolioSection[] = [
       },
       {
         title: 'Military Brands',
-        context: 'Multi-site publishing and SEO',
         description:
-          'Enabled editors to publish a story once and distribute it across MyBaseGuide, VeteranLife, and MilSpouses.',
+          'Military Brands operates a network of digital publications. My work focused on MyBaseGuide and VeteranLife.',
         details: [
-          'Migrated separate WordPress sites to a shared Sanity CMS and built a custom Sanity Studio for editors.',
-          'Used Next.js to render pages on the server for search engines and connected the sites to Adpost for ad syndication.',
+          'Helped migrate both publications from WordPress to Next.js applications hosted on AWS Elastic Beanstalk, with Sanity as the content management system.',
+          'Migrated both production applications between AWS accounts during a business restructuring.',
+          'Developed custom ETL scripts for content migration, transferred media assets, and managed DNS records through Amazon Route 53.',
         ],
         link: { label: 'Military Brands website', href: 'https://www.militarybrands.com' },
       },
       {
-        title: 'Z Best Pest',
-        context: 'Static website and local search',
-        description:
-          'Rebuilt a local pest control company’s React site in Astro. Visitors can call, request a quote, or access the company’s pest management software.',
-        details: [
-          'Pre-rendered the pages as HTML, styled the responsive layout with Tailwind CSS, and kept browser JavaScript to a few small interactions.',
-          'Added JSON-LD for search engines and metadata for link previews. Set up deployment through GitHub and Netlify.',
-        ],
-        link: { label: 'Z Best Pest website', href: 'https://www.zbestpestnj.com' },
-      },
-      {
         title: 'GGC Materials',
-        context: 'Internal enterprise application',
         description:
-          'Built modules for Global Green Chemicals to track material receipts, transfers, and sales across internal systems and outside vendors.',
+          'An internal material management application for Global Green Chemicals, supporting the receipt, transfer, and sale of materials.',
         details: [
-          'Built editable React tables with data export, reusable form controls, and a theme builder for administrators.',
-          'Developed ASP.NET Core APIs and database queries, enforced role-based access, and integrated multi-factor authentication.',
+          'Built complex React forms and editable data tables for creating, modifying, submitting, and cancelling material transactions.',
+          'Developed ASP.NET Core REST APIs backed by Oracle Database, using Entity Framework Core, Dapper, and PL/SQL.',
         ],
         link: { label: 'Global Green Chemicals website', href: 'https://www.ggcplc.com/en/home' },
+      },
+    ],
+  },
+  {
+    id: 'experience',
+    label: 'Professional background',
+    entries: [
+      {
+        title: `${profile.role} · iQor`,
+        context: '2026–Present · Nashville, Tennessee',
+        details: [
+          'Lead engineering for Adpost across application development, cloud infrastructure, and production operations.',
+          'Work with business stakeholders and engineering teams to define requirements and evaluate technical approaches.',
+          'Represent Adpost in enterprise architecture and Change Advisory Board reviews.',
+          'Plan production releases, including deployment, validation, and rollback procedures.',
+        ],
+      },
+      {
+        title: 'Senior Software Engineer · Jumpcrew',
+        context: '2022–2026 · Nashville, Tennessee',
+        details: [
+          'Led development of Adpost’s multi-tenant customer portal.',
+          'Built backend services and data pipelines supporting campaign reporting and internal business operations.',
+          'Provisioned AWS infrastructure and automated application deployments.',
+          'Worked with product and engineering teams to deliver features across advertising and digital publishing platforms.',
+        ],
+      },
+      {
+        title: 'Software Developer · INF Systems and Engineering',
+        context: '2021–2022 · Bangkok, Thailand',
+        details: [
+          'Developed enterprise web applications using React, ASP.NET Core, and Oracle Database.',
+          'Implemented client-defined business workflows within existing enterprise systems.',
+          'Built administrative tools that allowed staff to manage in-app documentation.',
+        ],
+      },
+      {
+        title: 'Full Stack Developer · Freelance',
+        context: '2019–2021 · Chiang Mai, Thailand',
+        details: [
+          'Managed web and Android projects from initial concept through deployment.',
+          'Designed user interfaces and developed full-stack web applications using React, Node.js, and MongoDB.',
+        ],
       },
     ],
   },
@@ -227,21 +226,33 @@ const profileLinks = profile.links.map(
   ({ label, href }) => `[${label}](${new URL(href, profile.siteUrl).href})`
 );
 
+function markdownList(items: readonly string[]) {
+  return items.map((item) => `- ${item}`).join('\n');
+}
+
 const sectionsMarkdown = portfolioSections.map((section) => {
   const heading = `## ${section.label}`;
   if ('json' in section) {
     return [heading, '', '```json', section.json, '```'].join('\n');
   }
-  const entryMarkdown = section.entries.map(({ title, context, description, details, link }) =>
-    [
-      `### ${title}`,
-      context,
-      description,
-      details?.map((detail) => `- ${detail}`).join('\n'),
-      link && `[${link.label}](${link.href})`,
-    ]
-      .filter(Boolean)
-      .join('\n\n')
+  const entryMarkdown = section.entries.map(
+    ({ title, context, description, details, groups, link }) =>
+      [
+        `### ${title}`,
+        context,
+        description,
+        details && markdownList(details),
+        groups
+          ?.map((group) =>
+            [`#### ${group.label}`, group.description, markdownList(group.bullets)]
+              .filter(Boolean)
+              .join('\n\n')
+          )
+          .join('\n\n'),
+        link && `[${link.label}](${link.href})`,
+      ]
+        .filter(Boolean)
+        .join('\n\n')
   );
   return [heading, ...entryMarkdown].join('\n\n');
 });

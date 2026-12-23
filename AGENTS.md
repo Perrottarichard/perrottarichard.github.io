@@ -12,7 +12,7 @@
 ## Content inventory
 
 - **Work history:** Software Engineer III at iQor (2026–present), Senior Software Engineer at Jumpcrew (2022–2026), Software Developer at INF Systems and Engineering (2021–2022), and freelance full-stack development (2019–2021).
-- **Projects:** Adpost, Military Brands, Z Best Pest, and GGC Materials. Link to public project sites where available.
+- **Projects:** Adpost, Military Brands, and GGC Materials. Link to public project sites where available.
 - **Skills:** Frontend, backend and data engineering, infrastructure and DevOps, applied AI, sales and marketing operations, and technical planning and collaboration.
 - **Credentials:** Montclair State University degree, AWS Solutions Architect and Developer associate certifications, University of Helsinki full-stack certification, and freeCodeCamp coursework.
 - Keep detailed public profile copy in `app/portfolio.ts`. Verify updates against the résumé and current project sources.
