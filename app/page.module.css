@@ -551,7 +551,7 @@
         height: 1em;
         background: currentcolor;
         opacity: 0;
-        animation: cursor 200ms step-end;
+        animation: cursor var(--parse-step) step-end;
         animation-delay: inherit;
     }
 

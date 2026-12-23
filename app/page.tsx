@@ -39,8 +39,8 @@ function BulletList({ items }: { items: readonly string[] }) {
 }
 
 export default function HomePage() {
-  // Offsets are relative to the final indexing step. Reserve one interval per JSON row.
-  let offset = 200;
+  // Offsets are relative to the README opening. Reserve one interval per JSON row.
+  let offset = 300;
   function nextBlock(duration: number) {
     const props = reveal(offset, duration);
     offset += duration;
@@ -50,7 +50,9 @@ export default function HomePage() {
   return (
     <main
       className={styles.page}
-      style={{ '--readme-start': stepTiming(indexingLog.length).animationDelay } as CSSProperties}
+      style={
+        { '--readme-start': stepTiming(indexingLog.length + 1).animationDelay } as CSSProperties
+      }
     >
       <header className={styles.shell} aria-label="Profile indexing">
         <div className={styles.command}>
@@ -95,7 +97,7 @@ export default function HomePage() {
         <CommandBar sections={sections} />
         <div className={styles.content}>
           <header className={styles.intro}>
-            <div {...nextBlock(200)}>
+            <div {...nextBlock(300)}>
               <Title order={1} id="name" className={styles.name}>
                 {profile.name}
               </Title>
@@ -103,7 +105,7 @@ export default function HomePage() {
                 <strong>{profile.headline}</strong>
               </p>
             </div>
-            <div {...nextBlock(200)}>
+            <div {...nextBlock(300)}>
               <p>{profile.description}</p>
               <nav id="contact" className={styles.profileLinks} aria-label="Profile links">
                 {profile.links.map(({ href, label }) => (
@@ -125,7 +127,7 @@ export default function HomePage() {
           {portfolioSections.map((section) => {
             const { id, label } = section;
             const headingId = id === 'skills' ? 'capabilities' : `${id}-heading`;
-            const heading = nextBlock(100);
+            const heading = nextBlock(150);
             const jsonStart = offset;
             if ('json' in section) {
               offset += (Object.keys(JSON.parse(section.json)).length + 1) * rowTime;
@@ -144,7 +146,7 @@ export default function HomePage() {
                 {'json' in section && <Capabilities source={section.json} start={jsonStart} />}
                 {'entries' in section &&
                   section.entries.map(({ title, context, description, details, groups, link }) => (
-                    <article key={title} {...nextBlock(140)} className={styles.entry}>
+                    <article key={title} {...nextBlock(200)} className={styles.entry}>
                       <Title order={3} className={styles.entryTitle}>
                         {title}
                       </Title>

@@ -30,7 +30,7 @@ export const startReveal = `(() => {
   setTimeout(finish, 10000);
 })();`;
 
-export const rowTime = 55;
+export const rowTime = 80;
 
 export function reveal(offset: number, duration: number) {
   return {

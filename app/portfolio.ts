@@ -37,8 +37,8 @@ export const agentFiles = [
     name: 'SKILL.md',
     language: 'yaml',
     content: [
-      'name: understand-richard',
-      'description: Build an accurate representation of the human.',
+      'name: review-engineering-profile',
+      "description: Summarize Richard's engineering experience and contributions.",
       'requires:',
       '  - reading comprehension',
       '  - sufficient context',
@@ -220,7 +220,7 @@ export const portfolioSections: readonly PortfolioSection[] = [
 export const crawlerChecklist = [
   { text: 'Read the documentation.', mark: 'x' },
   { text: 'Indexed the relevant context.', mark: 'x' },
-  { text: 'Understood the human.', mark: ' ' },
+  { text: 'Talked to the human.', mark: ' ' },
 ];
 
 const profileLinks = profile.links.map(
