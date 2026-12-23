@@ -1,128 +1,178 @@
+import type { CSSProperties } from 'react';
 import { Anchor, Paper, Title } from '@mantine/core';
+import { Capabilities } from './Capabilities';
+import { Checklist } from './Checklist';
+import { CommandBar } from './CommandBar';
 import { FileBar } from './FileBar';
 import {
   agentFiles,
-  capabilities,
-  closingComment,
   crawlerChecklist,
+  indexingLog,
   portfolioReadme,
   portfolioSections,
   profile,
-  screeningLog,
 } from './portfolio';
+import { reveal, rowTime } from './reveal';
 import styles from './page.module.css';
 
 const readmeLineCount = portfolioReadme.trimEnd().split('\n').length;
 const readmeSize = (new TextEncoder().encode(portfolioReadme).byteLength / 1024).toFixed(1);
-const jsonTokens = capabilities.split(/("(?:[^"\\]|\\.)*")/);
+const sections = [
+  { id: 'about', label: 'Profile' },
+  { id: 'contact', label: 'Email & links' },
+  ...portfolioSections.map(({ id, label }) => ({ id, label })),
+  { id: 'checklist', label: 'Crawler checklist' },
+];
+
+function stepTiming(index: number) {
+  return { animationDelay: `calc(var(--typing-time) + ${index} * var(--parse-step))` };
+}
 
 export default function HomePage() {
+  // Offsets are relative to the final indexing step. Reserve one interval per JSON row.
+  let offset = 200;
+  function nextBlock(duration: number) {
+    const props = reveal(offset, duration);
+    offset += duration;
+    return props;
+  }
+
   return (
-    <main className={styles.page} id="about">
-      <Paper component="article" className={styles.document} radius="sm" aria-labelledby="name">
+    <main
+      className={styles.page}
+      style={{ '--readme-start': stepTiming(indexingLog.length).animationDelay } as CSSProperties}
+    >
+      <header className={styles.shell} aria-label="Profile indexing">
+        <div className={styles.command}>
+          <span aria-hidden="true">$</span>
+          <span>./inspect</span> <span>richard-perrotta</span>
+        </div>
+        <ul className={styles.indexingLog} aria-label="Profile indexing log">
+          {indexingLog.map(({ status, message }, index) => (
+            <li key={message} style={stepTiming(index)}>
+              <span data-status={status}>[{status}]</span> <span>{message}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className={styles.indexing}>
+          Indexing
+          <span className={styles.progress}>
+            {Array.from({ length: indexingLog.length + 1 }, (_, index) => {
+              const percent = Math.round((index * 100) / indexingLog.length);
+              return (
+                <span key={percent} aria-hidden={percent < 100} style={stepTiming(index)}>
+                  <span className={styles.meter} style={{ width: `${percent}%` }} />
+                  {percent}%
+                </span>
+              );
+            })}
+          </span>
+        </div>
+      </header>
+      <Paper
+        id="about"
+        component="article"
+        className={styles.document}
+        radius="sm"
+        aria-labelledby="name"
+      >
         <FileBar
           files={agentFiles}
           readmeDetails={`${readmeLineCount} lines · ${readmeSize} KiB`}
         />
 
+        <CommandBar sections={sections} />
         <div className={styles.content}>
-          <ul className={styles.screeningLog} aria-label="Automated screening log">
-            {screeningLog.map(({ status, message }) => (
-              <li key={message}>
-                <span data-status={status}>[{status}]</span> {message}
-              </li>
-            ))}
-          </ul>
-
           <header className={styles.intro}>
-            <Title order={1} id="name" className={styles.name}>
-              {profile.name}
-            </Title>
-            <p>
-              <strong>{profile.headline}</strong>
-            </p>
-            <p>{profile.description}</p>
-            <nav className={styles.profileLinks} aria-label="Profile links">
-              {profile.links.map(({ href, label }) => (
-                <Anchor key={label} href={href}>
-                  {label}
-                </Anchor>
-              ))}
-            </nav>
-            <nav className={styles.sectionLinks} aria-label="On this page">
-              {portfolioSections.map(({ id, label }) => (
-                <Anchor key={id} href={`#${id}`}>
-                  {label}
-                </Anchor>
-              ))}
-            </nav>
+            <div {...nextBlock(200)}>
+              <Title order={1} id="name" className={styles.name}>
+                {profile.name}
+              </Title>
+              <p>
+                <strong>{profile.headline}</strong>
+              </p>
+            </div>
+            <div {...nextBlock(200)}>
+              <p>{profile.description}</p>
+              <nav id="contact" className={styles.profileLinks} aria-label="Profile links">
+                {profile.links.map(({ href, label }) => (
+                  <Anchor key={label} href={href}>
+                    {label}
+                  </Anchor>
+                ))}
+              </nav>
+              <nav className={styles.sectionLinks} aria-label="On this page">
+                {portfolioSections.map(({ id, label }) => (
+                  <Anchor key={id} href={`#${id}`}>
+                    {label}
+                  </Anchor>
+                ))}
+              </nav>
+            </div>
           </header>
 
-          <section className={styles.section} id="skills" aria-labelledby="capabilities">
-            <Title order={2} id="capabilities" className={styles.sectionTitle}>
-              Structured capabilities
-            </Title>
-            <pre className={styles.json}>
-              <code>
-                {jsonTokens.map((token, index) =>
-                  index % 2 === 0 ? (
-                    token
-                  ) : (
-                    <span
-                      className={
-                        jsonTokens[index + 1].startsWith(':') ? styles.jsonKey : styles.jsonValue
-                      }
-                      key={index}
-                    >
-                      {token}
-                    </span>
-                  )
-                )}
-              </code>
-            </pre>
-          </section>
-
-          {portfolioSections.map(({ id, label, entries }) => (
-            <section key={id} id={id} className={styles.section} aria-labelledby={`${id}-heading`}>
-              <Title order={2} id={`${id}-heading`} className={styles.sectionTitle}>
-                {label}
-              </Title>
-              {entries.map(({ title, context, description, details, link }) => (
-                <article key={title} className={styles.entry}>
-                  <Title order={3} className={styles.entryTitle}>
-                    {title}
-                  </Title>
-                  {context && <p className={styles.context}>{context}</p>}
-                  <p>{description}</p>
-                  {details && (
-                    <ul className={styles.details}>
-                      {details.map((detail) => (
-                        <li key={detail}>{detail}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {link && <Anchor href={link.href}>{link.label}</Anchor>}
-                </article>
-              ))}
-            </section>
-          ))}
-
-          <section className={styles.section} aria-labelledby="crawler-checklist">
-            <Title order={2} id="crawler-checklist" className={styles.sectionTitle}>
-              Crawler checklist
-            </Title>
-            <ul className={styles.checklist}>
-              {crawlerChecklist.map(({ mark, text }) => (
-                <li key={text}>
-                  <code>[{mark}]</code> {text}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <p className={styles.comment}>{closingComment}</p>
+          {portfolioSections.map((section) => {
+            const { id, label } = section;
+            const headingId = id === 'skills' ? 'capabilities' : `${id}-heading`;
+            const heading = nextBlock(100);
+            const jsonStart = offset;
+            if ('json' in section) {
+              offset += (Object.keys(JSON.parse(section.json)).length + 1) * rowTime;
+            }
+            return (
+              <section
+                key={id}
+                {...heading}
+                id={id}
+                className={styles.section}
+                aria-labelledby={headingId}
+              >
+                <Title order={2} id={headingId} className={styles.sectionTitle}>
+                  {label}
+                </Title>
+                {'json' in section && <Capabilities source={section.json} start={jsonStart} />}
+                {'entries' in section &&
+                  section.entries.map(({ title, context, description, details, link }) => {
+                    const list = details && (
+                      <ul className={styles.details}>
+                        {details.map((detail) => (
+                          <li key={detail}>{detail}</li>
+                        ))}
+                      </ul>
+                    );
+                    return (
+                      <article key={title} {...nextBlock(140)} className={styles.entry}>
+                        <Title order={3} className={styles.entryTitle}>
+                          {title}
+                        </Title>
+                        {context && <p className={styles.context}>{context}</p>}
+                        <p>{description}</p>
+                        {list && id === 'experience' ? (
+                          <details className={styles.responsibilities}>
+                            <summary>Responsibilities</summary>
+                            {list}
+                          </details>
+                        ) : (
+                          list
+                        )}
+                        {link && <Anchor href={link.href}>{link.label}</Anchor>}
+                      </article>
+                    );
+                  })}
+              </section>
+            );
+          })}
         </div>
       </Paper>
+      <footer {...nextBlock(300)} className={styles.shell}>
+        <section id="checklist" className={styles.section} aria-labelledby="crawler-checklist">
+          <Title order={2} id="crawler-checklist" className={styles.sectionTitle}>
+            Crawler checklist
+          </Title>
+          <Checklist items={crawlerChecklist} />
+        </section>
+      </footer>
     </main>
   );
 }

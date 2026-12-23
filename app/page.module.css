@@ -7,6 +7,10 @@
     --muted: #a7b2a7;
     --link: #bed6bf;
     --gold: #e0bc83;
+    --info: #9ab9ce;
+    --success: #a4cfa9;
+    --parse-step: 550ms;
+    --typing-time: 625ms;
 
     padding: clamp(0.75rem, 4vw, 3.3rem) clamp(0.65rem, 3vw, 2.25rem);
     color: var(--copy);
@@ -15,10 +19,33 @@
     line-height: 1.65;
 }
 
+.shell,
 .document {
     max-width: 70rem;
     margin-inline: auto;
-    overflow: hidden;
+}
+
+.shell {
+    font-size: 0.8125rem;
+}
+
+.shell:first-child {
+    margin-bottom: 1.5rem;
+}
+
+.command {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1ch;
+    color: var(--ink);
+}
+
+.command [aria-hidden='true'] {
+    color: var(--success);
+}
+
+.document {
+    overflow: clip;
     border: 1px solid var(--rule);
     background: var(--document);
     color: var(--copy);
@@ -68,16 +95,15 @@
     gap: 0.3rem 0.88rem;
 }
 
-.filebar strong {
+.commandBar strong {
     color: var(--ink);
 }
 
-.fileDetails,
-.fileStatus span {
+.fileDetails {
     color: var(--muted);
 }
 
-.fileTools button {
+.document button {
     padding: 0;
     border: 0;
     background: none;
@@ -114,29 +140,29 @@
     padding: clamp(1rem, 3vw, 2rem);
 }
 
-.screeningLog {
-    margin: 0 0 1.5rem;
+.indexingLog {
+    margin: 0.6rem 0;
     padding: 0;
     color: var(--muted);
     font-size: 0.8125rem;
     list-style: none;
 }
 
-.screeningLog li {
+.indexingLog li {
     display: grid;
     grid-template-columns: 7ch 1fr;
 }
 
-.screeningLog span {
-    color: #a4cfa9;
+.indexingLog [data-status] {
+    color: var(--success);
 }
 
-.screeningLog [data-status='WARN'] {
+.indexingLog [data-status='WARN'] {
     color: var(--gold);
 }
 
-.screeningLog [data-status='INFO'] {
-    color: #9ab9ce;
+.indexingLog [data-status='INFO'] {
+    color: var(--info);
 }
 
 .name,
@@ -176,7 +202,13 @@
 
 .section {
     margin-top: 1.9rem;
-    scroll-margin-block-start: 1rem;
+    scroll-margin-block-start: 4rem;
+}
+
+.shell .sectionTitle {
+    margin: 0 0 0.45rem;
+    font-size: inherit;
+    color: var(--success);
 }
 
 .document .sectionTitle {
@@ -193,6 +225,11 @@
     background: #121513;
     font: inherit;
     line-height: 1.55;
+}
+
+.json pre {
+    margin: 0;
+    font: inherit;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
 }
@@ -235,6 +272,15 @@
     padding-inline-start: 1.35em;
 }
 
+.responsibilities summary {
+    width: fit-content;
+    margin-top: 0.35em;
+    color: var(--link);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+}
+
 .details li + li {
     margin-top: 0.2rem;
 }
@@ -255,14 +301,302 @@
     white-space: pre;
 }
 
-.document .comment {
-    margin-top: 1.2rem;
-    color: var(--muted);
-    font-size: 0.8rem;
+@keyframes output {
+    from {
+        opacity: 0;
+        transform: translateY(0.2em);
+    }
+}
+
+@keyframes cursor {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes highlight {
+    from {
+        color: var(--gold);
+        border-color: currentcolor;
+    }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    :where([data-stream]) .indexingLog li {
+        animation: output 100ms ease-out backwards;
+    }
+
+    .filePanel:not([hidden]) {
+        animation: output 150ms ease-out;
+    }
+
+    .section:target .sectionTitle {
+        animation: highlight 1.2s ease-out;
+    }
 }
 
 @media (width <= 36rem) {
     .page {
         font-size: 0.825rem;
+    }
+}
+
+.commandBar,
+.prompt,
+.jsonTools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+}
+
+.commandBar {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    padding: 0.55rem clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--rule);
+    background: var(--filebar);
+    color: var(--muted);
+}
+
+.commandBar > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.commandBar > button {
+    flex: none;
+}
+
+.shortcut {
+    margin-left: 0.5ch;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.palette {
+    width: min(32rem, 92vw);
+    max-height: 80dvh;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.25rem;
+    background: var(--document);
+    color: var(--copy);
+}
+
+.palette::backdrop {
+    background: rgb(0 0 0 / 65%);
+}
+
+.prompt {
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--gold);
+}
+
+.prompt input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+}
+
+.palette a {
+    display: grid;
+    grid-template-columns: 12ch 1fr;
+    padding: 0.45rem;
+    text-decoration: none;
+}
+
+.palette a:is(:hover, :focus-visible),
+.palette:has(input:focus) a:first-of-type {
+    background: var(--rule);
+    color: var(--gold);
+}
+
+.profileLinks,
+.document :is(a, button) {
+    scroll-margin-top: 4rem;
+}
+
+.jsonTools {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 2ch;
+}
+
+.json pre button {
+    white-space: normal;
+    position: relative;
+    max-width: calc(100% - 2ch);
+    color: var(--gold);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+}
+
+.json pre button::before {
+    position: absolute;
+    left: -2ch;
+    color: var(--muted);
+    content: '−';
+}
+
+.json pre button[aria-expanded='false']::before {
+    content: '+';
+}
+
+.indexing {
+    display: flex;
+    gap: 1ch;
+    align-items: center;
+}
+
+.progress {
+    display: grid;
+    width: min(25ch, 100% - 10ch);
+    font-weight: 700;
+    color: var(--success);
+}
+
+.progress > span {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: 1fr 5ch;
+    align-items: center;
+    position: relative;
+    text-align: right;
+}
+
+.progress [aria-hidden='true'] {
+    display: none;
+}
+
+.meter {
+    height: 0.9em;
+    background: currentcolor;
+}
+
+.progress::before {
+    content: '';
+    grid-area: 1 / 1;
+    margin-right: 5ch;
+    align-self: center;
+    height: 0.9em;
+    background: var(--rule);
+}
+
+@keyframes print-block {
+    from {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@keyframes type {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    :where([data-stream]) .command span:nth-child(2) {
+        animation: type 225ms steps(9) backwards;
+    }
+
+    :where([data-stream]) .command span:last-child {
+        animation: type 400ms steps(16) 225ms backwards;
+    }
+
+    :where([data-stream]) .indexing {
+        animation: output 100ms var(--typing-time) backwards;
+    }
+
+    :where([data-stream]) .progress [aria-hidden='true'] {
+        display: grid;
+        color: var(--info);
+        opacity: 0;
+        animation: cursor var(--parse-step) step-end;
+    }
+
+    :where([data-stream]) .progress [aria-hidden='true']:nth-child(n + 3) {
+        color: var(--gold);
+    }
+
+    :where([data-stream]) .progress > span:last-child {
+        animation: output 100ms backwards;
+    }
+
+    :where([data-stream]) .progress > span:last-child::after {
+        content: '';
+        position: absolute;
+        left: calc(100% + 1ch);
+        width: 0.8ch;
+        height: 1em;
+        background: currentcolor;
+        opacity: 0;
+        animation: cursor 200ms step-end;
+        animation-delay: inherit;
+    }
+
+    :where([data-stream]) .document {
+        animation: print-block 1ms var(--readme-start) backwards;
+    }
+
+    :where([data-stream]) .page [data-reveal] {
+        position: relative;
+        animation: print-block 1ms calc(var(--readme-start) + var(--offset)) backwards;
+    }
+
+    :where([data-stream]) .page [data-reveal]::before {
+        content: '';
+        position: absolute;
+        top: 0.35em;
+        left: -1.1ch;
+        width: 0.65ch;
+        height: 1em;
+        background: var(--success);
+        opacity: 0;
+        pointer-events: none;
+        animation: cursor var(--hold) step-end;
+        animation-delay: inherit;
+    }
+
+    .checklist[data-seen='true'] code span {
+        display: inline-block;
+        animation: output 120ms ease-out backwards;
+    }
+
+    .palette[open] {
+        animation: output 120ms ease-out;
+    }
+
+    .profileLinks:target a {
+        animation: highlight 1.2s ease-out;
+    }
+}
+
+@media (width <= 36rem) {
+    .shortcut {
+        display: none;
+    }
+
+    .commandBar {
+        font-size: 0.72rem;
     }
 }

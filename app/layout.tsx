@@ -5,6 +5,7 @@ import type { Metadata, Viewport } from 'next';
 import { ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
 import { Providers } from '@/components/Providers/Providers';
 import { profile } from './portfolio';
+import { startReveal } from './reveal';
 
 const title = `${profile.name} — ${profile.headline}`;
 const portrait = { url: '/assets/mecoffee.jpeg', width: 220, height: 220, alt: profile.name };
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" {...mantineHtmlProps}>
       <head>
         <ColorSchemeScript forceColorScheme="dark" />
+        <script dangerouslySetInnerHTML={{ __html: startReveal }} />
       </head>
       <body>
         <Providers>{children}</Providers>

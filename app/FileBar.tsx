@@ -15,7 +15,6 @@ export function FileBar({ files, readmeDetails }: FileBarProps) {
   return (
     <header className={styles.filebar}>
       <nav className={styles.fileTools} aria-label="File views">
-        <strong>README.md</strong>
         <Anchor href="/README.txt">Raw</Anchor>
         {files.map(({ name }) => (
           <button
@@ -33,7 +32,6 @@ export function FileBar({ files, readmeDetails }: FileBarProps) {
       <div className={styles.fileStatus}>
         <Anchor href="/robots.txt">robots.txt</Anchor>
         <code>Allow: /</code>
-        <span>Parsing status: 100% indexable</span>
       </div>
       {files.map(({ name, content }) => (
         <pre key={name} id={name} hidden={openFile !== name} className={styles.filePanel}>
