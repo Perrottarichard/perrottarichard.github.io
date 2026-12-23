@@ -11,6 +11,9 @@ node_modules/
 /.stylelintcache
 *.tsbuildinfo
 
+# Local coding agent guidance
+/AGENTS.md
+
 # Environment files
 .env
 .env.*
