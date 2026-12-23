@@ -50,7 +50,7 @@ export const agentFiles = [
 
 export const capabilities = [
   '{',
-  '  "infrastructure": ["AWS", "ECS", "Elastic Beanstalk", "RDS", "Route 53"],',
+  '  "infrastructure": ["AWS", "ECS", "Elastic Beanstalk", "RDS", "S3", "CloudFront", "Route 53"],',
   '  "iac": ["CloudFormation"],',
   '  "devops": ["GitHub Actions", "Docker", "CloudWatch", "Bash"],',
   '  "security": ["IAM", "OIDC", "AWS WAF", "ACM"],',
@@ -92,6 +92,7 @@ export const portfolioSections: readonly PortfolioSection[] = [
             label: 'Infrastructure & DevOps',
             bullets: [
               'Manage production workloads across Amazon ECS, Elastic Beanstalk, and RDS.',
+              'Manage DNS records in Route 53, store assets in S3, and deliver them through CloudFront.',
               'Built CI/CD pipelines using GitHub Actions with automated testing, deployment gates, and rollback workflows.',
               'Implemented least-privilege IAM policies, OIDC authentication, network access controls, and web application firewall rules.',
               'Configured CloudWatch metrics and alarms to monitor application health and detect failures in scheduled data ingestion workloads.',
